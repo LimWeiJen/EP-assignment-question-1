@@ -1,0 +1,211 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{tikz}
+\raggedbottom
+
+\begin{document}
+
+\title{Influence of Structural Parameters on NPN Transistor Performance}
+\author{}
+
+\maketitle
+
+\section{Introduction}
+We evaluate the impact of fundamental structural parameters on NPN transistor performance by simulating two configurations (Table \ref{tab:params}), wherein base width, emitter doping, and collector doping were simultaneously varied \cite{neamen}.
+
+\begin{table}[H]
+    \centering
+    \caption{Structural parameters of the simulated NPN transistors.}
+    \label{tab:params}
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Parameter} & \textbf{Transistor A} & \textbf{Transistor B} \\
+        \hline
+        Base Width ($W_B$) & $2.0\,\mu\text{m}$ & $4.0\,\mu\text{m}$ \\
+        Emitter Doping ($N_D$) & $10^{18}\text{ cm}^{-3}$ & $10^{17}\text{ cm}^{-3}$ \\
+        Collector Doping ($N_C$) & $10^{16}\text{ cm}^{-3}$ & $10^{15}\text{ cm}^{-3}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Simulation Results Comparison}
+Simulations of both transistors are combined into single plots for direct analysis.
+
+\subsection{Output Characteristics}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{"../Combined - Common Emitter Output Characteristics.png"}
+    \caption{Output characteristics ($I_C$ vs. $V_{CE}$).}
+    \label{fig:comp_output}
+\end{figure}
+\textbf{Comparison:} The overall collector current ($I_C$) for Transistor A is significantly higher than for Transistor B. \\
+\textbf{Explanation:} Transistor A has a physically narrower base which allows electrons to cross to the collector more successfully with far less recombination.
+
+\subsection{Input Characteristics}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{"../Combined - Gummel Plot.png"}
+    \caption{Gummel Plot ($I_B, I_C$ vs $V_{BE}$).}
+    \label{fig:comp_input}
+\end{figure}
+\textbf{Comparison:} Transistor A has a wider gap between $I_C$ and $I_B$. \\
+\textbf{Explanation:} A narrower base allows more electrons to diffuse to the collector (higher $I_C$) with fewer recombinations (lower $I_B$). Additionally, its higher emitter doping restricts holes from spreading back into the emitter, further reducing $I_B$ \cite{sze}.
+
+\subsection{Current Gain}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{"../Combined - Beta vs IC Plot.png"}
+    \caption{Current gain ($\beta$ vs $I_C$).}
+    \label{fig:comp_beta}
+\end{figure}
+\textbf{Comparison:} Transistor A achieves a massively higher peak gain ($\beta$). \\
+\textbf{Explanation:} Since $\beta = I_C / I_B$, Transistor A's narrower base and higher emitter doping simultaneously maximize $I_C$ and minimize $I_B$, causing $\beta$ to skyrocket compared to Transistor B.
+
+\subsection{Carrier Transport and Recombination}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{"../Combined - Electron and Hole Density.png"} \\
+    \vspace{-0.1cm}
+    \includegraphics[width=0.7\linewidth]{"../Combined - Recombination Rate.png"}
+    \caption{Density (top) and Recombination Rate (bottom).}
+    \label{fig:comp_recomb}
+\end{figure}
+\textbf{Comparison:} Transistor A has a lower peak recombination rate than Transistor B. Transistor B shows a steeper hole gradient in the emitter. \\
+\textbf{Explanation:} Transistor B's steeper hole gradient occurs because its lower emitter doping provides a weaker barrier against hole injection, resulting in more holes diffusing into the emitter. Transistor A has a lower peak recombination rate because its narrower base allows less time and space for electrons to recombine with holes during transit.
+
+\section{Influence of Structural Parameters}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.5, every node/.style={transform shape}]
+        \draw[draw=blue!5, thick, fill=blue!10] (0,0) rectangle (2,4);
+        \draw[draw=blue!5, thick, fill=red!10] (2,0) rectangle (4,4);
+        \draw[draw=blue!5, thick, fill=blue!10] (4,0) rectangle (7,4);
+        
+        \foreach \x in {0.2, 0.6, 1.0, 1.4, 1.8} {
+            \foreach \y in {0.3, 0.7, 1.4, 2.1, 3.1, 3.8} {
+                \node[circle, fill=blue!40, inner sep=0.5pt, minimum size=3pt] at (\x,\y) {};
+            }
+        }
+        
+        \draw[->, thick, red, dashed] (2.6, 3.5) -- (2.05, 3.5);
+        \node[circle, fill=red!40, inner sep=1pt] (h_block) at (2.6, 3.5) {$h^+$};
+        \node[font=\scriptsize, align=center, text=red] at (2.6, 4.0) {Blocked \\ by doping};
+        \draw[ultra thick, red] (1.9, 3.2) -- (1.9, 3.8);
+
+        \node[font=\scriptsize] at (1, 5.2) {\textbf{Emitter (N)}};
+        \node[font=\scriptsize] at (3, 5.2) {\textbf{Base (P)}};
+        \node[font=\scriptsize] at (5.5, 5.2) {\textbf{Collector (N)}};
+        
+        \draw[ultra thick] (1,4) -- (1,4.5) node[above] {\textbf{E}};
+        \draw[ultra thick] (3,0) -- (3,-0.5) node[below] {\textbf{B}};
+        \draw[ultra thick] (5.5,4) -- (5.5,4.5) node[above] {\textbf{C}};
+        
+        \draw[->, ultra thick, blue] (0.5, 2.5) -- (6.5, 2.5) node[midway, above, text=black] {Main electron flow ($I_C$)};
+        \draw[->, ultra thick, blue] (0.5, 1) -- (6.5, 1);
+        
+        \draw[->, ultra thick, blue] (0.5, 1.75) -- (2.5, 1.75);
+        \node[circle, fill=red!40, inner sep=1pt] (h) at (3, 1.75) {$h^+$};
+        \node[circle, fill=blue!40, inner sep=1pt] (e) at (2.5, 1.75) {$e^-$};
+        \draw[->, thick] (e) -- (h) node[midway, above, font=\scriptsize, text=black] {Recombination};
+        
+        \draw[->, ultra thick, red] (3,-0.5) -- (3, 1.4) node[midway, right, text=black, align=left] {Hole \\ supply ($I_B$)};
+    \end{tikzpicture}
+    \caption{NPN physical diagram showing flow, recombination, and hole blocking.}
+    \label{fig:tikz_diagram}
+\end{figure}
+
+\subsection{Collector Current ($I_C$)}
+Electrons diffuse across the base from high to low concentration. A wider base increases the probability of electrons recombining with holes \cite{neamen}. Therefore, Transistor A's narrower base yields a higher successful electron flow ($I_C$).
+
+\subsection{Base Current ($I_B$)}
+Since a narrower base reduces recombination, it requires less hole supply to reimburse the holes lost to the recombination, therefore requiring less $I_B$. 
+
+Furthermore, higher emitter doping restricts hole diffusion into the emitter, this will also decrease the rate of flow of holes ($I_B$). 
+
+The collector doping has no effect on $I_B$ due to the reverse-biased B-C junction restricting the holes from flowing into the collector, despite the concentration of collector doping. 
+
+\subsection{Current Gain ($\beta$)}
+Ultimately, the combination of higher $I_C$ and lower $I_B$ yields a massively higher current gain ($\beta$) for Transistor A.
+
+\section{Early Effect and Amplification}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.5, every node/.style={transform shape}]
+        \foreach \y in {0.5, 1.5, 2.5, 3.5} {
+            \node[font=\Large, text=red] at (-0.3, \y) {\textbf{-}};
+        }
+        \node[font=\scriptsize, align=center, text=red] at (-1.2, 2.0) { Negative \\ Potential};
+
+        \draw[draw=blue!5, thick, fill=blue!10] (0,0) rectangle (2,4);
+        \draw[draw=blue!5, thick, fill=red!10] (2,0) rectangle (4,4);
+        \draw[draw=blue!5, thick, fill=blue!10] (4,0) rectangle (7,4);
+        
+        \draw[draw=black, thick, fill=gray!40, opacity=0.7] (2.6,0) rectangle (4.2,4);
+        \node[font=\scriptsize, align=center, text=black] at (3.4, 2.0) {\textbf{Depletion} \\ \textbf{Region}};
+        
+        \foreach \x in {4.4, 4.8, 5.2, 5.6, 6.0, 6.4, 6.8} {
+            \foreach \y in {0.3, 0.9, 1.5, 2.1, 2.9, 3.7} {
+                \node[circle, fill=blue!40, inner sep=0.5pt, minimum size=3pt] at (\x,\y) {};
+            }
+        }
+        
+        \foreach \y in {0.5, 1.5, 2.5, 3.5} {
+            \node[font=\Large, text=blue] at (7.3, \y) {\textbf{+}};
+        }
+        \node[font=\scriptsize, align=center, text=blue] at (8.2, 2.0) {Positive \\ Potential};
+
+        \draw[->, ultra thick, red] (2.4, 3.2) -- (1.5, 3.2);
+        \node[circle, fill=red!40, inner sep=1pt] at (2.4, 3.2) {$h^+$};
+        \node[font=\scriptsize, align=center, text=red] at (1.4, 3.6) {Attracted};
+        
+        \draw[ultra thick, blue] (4.2, 1.2) -- (4.2, 1.8);
+        \draw[->, thick, black, dashed] (3.8, 1.5) -- (4.15, 1.5);
+        \node[font=\scriptsize, align=center, text=black] at (3.4, 1.5) {Blocked};
+        
+        \draw[<->, thick, red] (2.0, 0.5) -- (2.6, 0.5);
+        \node[font=\scriptsize, align=center, text=red] at (2.1, 1.0) {Shrunk \\ Base};
+
+        \node[font=\scriptsize] at (1, 5.2) {\textbf{Emitter (N)}};
+        \node[font=\scriptsize] at (3, 5.2) {\textbf{Base (P)}};
+        \node[font=\scriptsize] at (5.5, 5.2) {\textbf{Collector (N)}};
+        
+        \draw[ultra thick] (1,4) -- (1,4.5) node[above] {\textbf{E}};
+        \draw[ultra thick] (3,0) -- (3,-0.5) node[below] {\textbf{B}};
+        \draw[ultra thick] (5.5,4) -- (5.5,4.5) node[above] {\textbf{C}};
+    \end{tikzpicture}
+    \caption{High collector doping blocks depletion expansion, forcing base shrinking.}
+    \label{fig:early_effect_diagram}
+\end{figure}
+
+\subsection{What is the Early Effect}
+Increasing $V_{CE}$ expands the depletion region, which shrinks the effective base width (Early Effect) \cite{streetman}. This inadvertently speeds up electron flow, causing $I_C$ to rise alongside $V_{CE}$ rather than remaining flat.
+
+\subsection{Why does it Matter}
+Because of the Early Effect, increasing VCE shortens the base. As we established, a shorter base makes electrons flow faster. Therefore, increasing the collector voltage unintentionally increases the collector current. This is why the lines in the Output Characteristics graphs slope upwards instead of being perfectly flat horizontal lines.
+
+\subsection{Influence of Collector Doping}
+The severity of the Early effect depends heavily on the collector doping. The higher the collector doping, the easier it is for the base to shrink, thereby increasing the Early effect. This is because the collector doping
+acts as a barrier in the collector region, so the depletion region can't really expand towards the collector since it's blocked. It can only expand towards the base, making the base shrink even more, therefore resulting in an even more massive Early effect.
+
+\subsection{Suitability for Analog Amplification}
+Transistor A is highly suitable for high-gain analog voltage amplification. While it suffers from a slightly steeper Early Effect due to its high collector doping, the massive improvement in current gain ($\beta$) makes this a highly favorable trade-off for amplifier design.
+
+\section{AI Interpretation}
+The AI correctly deduced that narrowing the base and increasing doping yields massive gain improvements and switching speed efficiency \cite{sze}. This perfectly aligns with our simulation data. However, the AI initially simplified the design by ignoring critical structural trade-offs, such as how heavy collector doping alongside a narrow base severely worsens the Early Effect.
+
+\begin{thebibliography}{9}
+\bibitem{neamen}
+Neamen, D. A. (2012). \textit{Semiconductor physics and devices: Basic principles} (4th ed.). McGraw-Hill.
+\bibitem{sze}
+Sze, S. M., \& Ng, K. K. (2006). \textit{Physics of semiconductor devices} (3rd ed.). John Wiley \& Sons.
+\bibitem{streetman}
+Streetman, B. G., \& Banerjee, S. K. (2014). \textit{Solid state electronic devices} (7th ed.). Pearson.
+\end{thebibliography}
+
+\end{document}

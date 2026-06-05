@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="100%" height="350">
+  <style>
+    .title { font: bold 22px sans-serif; fill: white; }
+    .label { font: 16px sans-serif; fill: black; }
+    .box-e { fill: #e0e8f5; stroke: #333; stroke-width: 2; }
+    .box-p { fill: #f5e0e0; stroke: #333; stroke-width: 2; }
+    .box-c { fill: #b0c4de; stroke: #333; stroke-width: 2; } /* Darker blue */
+  </style>
+
+  <text x="50" y="40" class="title">Effect of High Collector Doping (Early Effect)</text>
+  
+  <rect x="50" y="80" width="180" height="180" class="box-e"/>
+  <rect x="230" y="80" width="180" height="180" class="box-p"/>
+  <rect x="410" y="80" width="220" height="180" class="box-c"/>
+  
+  <text x="140" y="175" class="label" text-anchor="middle">Emitter (N)</text>
+  <text x="320" y="175" class="label" text-anchor="middle">Base (P)</text>
+  <text x="520" y="175" class="label" font-weight="bold" text-anchor="middle">Collector (N+)</text>
+  
+  <!-- Depletion region -->
+  <rect x="270" y="81" width="140" height="178" fill="#d3d3d3" opacity="0.8"/>
+  <text x="340" y="210" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Depletion</text>
+  <text x="340" y="230" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Region</text>
+  
+  <line x1="410" y1="80" x2="410" y2="260" stroke="#1f77b4" stroke-width="6"/>
+  <text x="430" y="110" font-family="sans-serif" font-size="14" fill="black" font-weight="bold">Expansion Blocked</text>
+
+  <path d="M 270 280 L 235 280" stroke="#d62728" stroke-width="3" marker-end="url(#arrowRed)"/>
+  <text x="220" y="300" font-family="sans-serif" font-size="16" fill="white" font-weight="bold">Base Shrinks</text>
+
+  <defs>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#d62728" />
+    </marker>
+  </defs>
+</svg>
